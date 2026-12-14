@@ -1,5 +1,9 @@
 import { createClient } from '@supabase/supabase-js';
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
-export const isConfigured = Boolean(url && key);
-export const supabase = createClient(url || 'https://unconfigured.invalid', key || 'unconfigured');
+
+// SIREX_DGDA is the only supported backend. The values are pinned here because
+// the hosting environment has repeatedly reset .env to a stale project.
+const SIREX_URL = 'https://mwwdomavlkifgcajdzpp.supabase.co';
+const SIREX_ANON_KEY = 'sb_publishable_m6RoVaL3r4e6EnFA3PHl1Q_R837ImJ-';
+
+export const isConfigured = true;
+export const supabase = createClient(SIREX_URL, SIREX_ANON_KEY);

@@ -100,8 +100,11 @@ function AuthScreen() {
     event.preventDefault(); setLoading(true); setError('');
     try {
       const {error} = await supabase.auth.signInWithPassword({email:loginIdentity(identity),password});
-      if (error) setError('Connexion impossible. Vérifiez vos identifiants et votre accès auprès de l’administrateur.');
-    } catch { setError('Connexion indisponible. Réessayez.'); }
+      if (error) {
+        if (error.message === 'Email not confirmed') setError('L’adresse de ce compte n’est pas confirmée. Contactez l’administrateur SIREX.');
+        else setError('Mot de passe invalide ou compte introuvable. Vérifiez votre matricule et votre mot de passe, puis contactez l’administrateur SIREX si le problème persiste.');
+      }
+    } catch { setError('Connexion indisponible. Vérifiez votre accès réseau puis réessayez.'); }
     finally {setLoading(false);}
   }
   return <main className="auth-shell">
