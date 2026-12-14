@@ -1,0 +1,4 @@
+project_id = "mwwdomavlkifgcajdzpp"
+
+[functions.customs-data]
+verify_jwt = true
